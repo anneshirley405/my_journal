@@ -1,0 +1,35 @@
+git add .
+git commit -m "Describe your changes"
+git push
+
+#delete files and update
+git rm filename.txt
+git commit -m "Delete filename.txt"
+git push
+
+#delete files from my computer but keep it in git
+git sparse-checkout init --no-cone
+git sparse-checkout set '/*' '!/file-to-remove-locally.mp4' '!/folder-to-remove-locally/'
+
+
+#if file still there
+git sparse-checkout set --no-cone '/*' '!/mao-201001shamo.html'
+git sparse-checkout reapply
+
+#delete files from git but keep it in my computer
+git rm --cached filename.txt
+git commit -m "Remove filename.txt from repository"
+git push
+
+#mkdir
+mkdir html_pics
+touch html_pics/test
+git add html_pics/test
+git commit -m "add html_pics/test"
+git push origin main
+
+
+git status
+
+
+
